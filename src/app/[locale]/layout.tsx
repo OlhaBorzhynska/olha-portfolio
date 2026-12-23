@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Manrope, Inter } from "next/font/google";
 import "../globals.css";
+import Header from "@/components/Header/Header";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -37,7 +38,10 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={`${manrope.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Header locale={locale} />
+        {children}
+      </body>
     </html>
   );
 }
