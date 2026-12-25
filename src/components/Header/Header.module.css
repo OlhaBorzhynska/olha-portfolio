@@ -17,6 +17,9 @@
 }
 
 .container {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,14 +53,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 36px;
   height: 36px;
   padding: 0;
+
   border: none;
   background: transparent;
   color: var(--text);
-  font-size: 22px;
-  cursor: pointer;
 }
 
 .sunIcon,
@@ -65,6 +68,7 @@
   display: none;
   width: 20px;
   height: 20px;
+
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -82,13 +86,13 @@
 
 .menuToggle {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+
   width: 40px;
   height: 40px;
   padding: 8px;
+
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--surface);
@@ -99,6 +103,7 @@
   display: block;
   width: 20px;
   height: 20px;
+
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -114,12 +119,12 @@
 
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 28px;
 
-  width: min(75%, 360px);
+  width: min(360px, max(220px, 65vw));
   height: 100dvh;
-  padding: 100px 28px 40px;
+  padding: 160px 28px 40px;
 
   background-color: var(--surface);
   border-left: 1px solid var(--border);
@@ -130,6 +135,22 @@
   transition:
     transform 300ms ease,
     visibility 300ms ease;
+}
+
+.navigationOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.navigation a {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 200ms ease;
+}
+
+.navigation a:hover {
+  color: var(--accent);
 }
 
 .closeMenu {
@@ -150,20 +171,10 @@
   background-color: transparent;
 }
 
-.navigation a {
-  color: var(--text);
-  font-size: 16px;
-  font-weight: 500;
-  transition: color 200ms ease;
-}
-
-.navigation a:hover {
-  color: var(--accent);
-}
-
 .contactLink {
-  margin-top: 12px;
+  margin-top: auto;
   padding: 11px 20px;
+
   border: 1px solid var(--accent);
   border-radius: 100px;
 }
@@ -178,20 +189,6 @@
 
   border: none;
   background-color: rgb(0 0 0 / 45%);
-}
-
-.navigation {
-  z-index: 2;
-}
-
-.navigationOpen {
-  transform: translateX(0);
-  visibility: visible;
-}
-
-.container {
-  position: relative;
-  z-index: 2;
 }
 
 .desktopContact {
@@ -215,17 +212,9 @@
   }
 
   .navigation {
-    grid-area: navigation;
-  }
-
-  .controls {
-    grid-area: controls;
-    justify-self: end;
-    gap: 20px;
-  }
-
-  .navigation {
     position: static;
+    grid-area: navigation;
+
     flex-direction: row;
     align-items: center;
     justify-self: center;
@@ -250,6 +239,7 @@
   }
 
   .controls {
+    grid-area: controls;
     justify-self: end;
     gap: 20px;
   }
@@ -260,6 +250,7 @@
     justify-content: center;
 
     padding: 11px 20px;
+
     border: 1px solid var(--accent);
     border-radius: 100px;
 

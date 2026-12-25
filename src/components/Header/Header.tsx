@@ -123,7 +123,7 @@ export default function Header({ locale }: HeaderProps) {
           <button
             type="button"
             className={css.themeToggle}
-            aria-label="Toggle theme"
+            aria-label={locale === "uk" ? "Змінити тему" : "Toggle theme"}
             onClick={toggleTheme}
           >
             <svg className={css.sunIcon} aria-hidden="true">
@@ -147,7 +147,7 @@ export default function Header({ locale }: HeaderProps) {
             aria-controls="main-navigation"
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            <svg width="24" height="24" aria-hidden="true">
+            <svg aria-hidden="true">
               <use href="/icons.svg#icon-menu" />
             </svg>
           </button>
@@ -166,7 +166,7 @@ export default function Header({ locale }: HeaderProps) {
             aria-label="Close menu"
             onClick={closeMenu}
           >
-            <svg width="24" height="24" aria-hidden="true">
+            <svg aria-hidden="true">
               <use href="/icons.svg#icon-close" />
             </svg>
           </button>
