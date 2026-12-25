@@ -14,7 +14,6 @@ interface HeaderProps {
 
 export default function Header({ locale }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   const pathname = usePathname();
   const router = useRouter();
@@ -23,30 +22,29 @@ export default function Header({ locale }: HeaderProps) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const applyTheme = (theme: "light" | "dark") => {
+      document.documentElement.dataset.theme = theme;
+    };
 
     if (savedTheme === "light" || savedTheme === "dark") {
-      document.documentElement.dataset.theme = savedTheme;
+      applyTheme(savedTheme);
     } else {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-      document.documentElement.dataset.theme = mediaQuery.matches
-        ? "dark"
-        : "light";
-
-      const handleSystemThemeChange = (event: MediaQueryListEvent) => {
-        if (!localStorage.getItem("theme")) {
-          document.documentElement.dataset.theme = event.matches
-            ? "dark"
-            : "light";
-        }
-      };
-
-      mediaQuery.addEventListener("change", handleSystemThemeChange);
-
-      return () => {
-        mediaQuery.removeEventListener("change", handleSystemThemeChange);
-      };
+      applyTheme(mediaQuery.matches ? "dark" : "light");
     }
+
+    const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+      if (localStorage.getItem("theme")) return;
+
+      applyTheme(event.matches ? "dark" : "light");
+    };
+
+    mediaQuery.addEventListener("change", handleSystemThemeChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleSystemThemeChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -72,9 +70,9 @@ export default function Header({ locale }: HeaderProps) {
   const closeMenu = () => setIsMenuOpen(false);
 
   const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
-    setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     localStorage.setItem("theme", nextTheme);
   };
@@ -125,14 +123,16 @@ export default function Header({ locale }: HeaderProps) {
           <button
             type="button"
             className={css.themeToggle}
-            aria-label={
-              theme === "light"
-                ? "Switch to dark theme"
-                : "Switch to light theme"
-            }
+            aria-label="Toggle theme"
             onClick={toggleTheme}
           >
-            {theme === "light" ? "Dark" : "Light"}
+            <span className={css.sunIcon} aria-hidden="true">
+              ☀
+            </span>
+
+            <span className={css.moonIcon} aria-hidden="true">
+              ☾
+            </span>
           </button>
 
           <Link href={`/${locale}#contact`} className={css.desktopContact}>

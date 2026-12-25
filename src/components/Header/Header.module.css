@@ -37,14 +37,40 @@
   gap: 12px;
 }
 
-.languageToggle,
-.themeToggle {
+.languageToggle {
   padding: 6px;
   border: none;
   background: transparent;
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.sunIcon,
+.moonIcon {
+  display: none;
+}
+
+:global(html:not([data-theme="dark"])) .moonIcon {
+  display: block;
+}
+
+:global(html[data-theme="dark"]) .sunIcon {
+  display: block;
 }
 
 .menuToggle {

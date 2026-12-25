@@ -37,7 +37,32 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={locale} className={`${manrope.variable} ${inter.variable}`}>
+    <html
+      lang={locale}
+      className={`${manrope.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            (function () {
+              const savedTheme = localStorage.getItem("theme");
+              const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+              const theme =
+                savedTheme === "light" || savedTheme === "dark"
+                  ? savedTheme
+                  : systemPrefersDark
+                    ? "dark"
+                    : "light";
+
+              document.documentElement.dataset.theme = theme;
+            })();
+          `,
+          }}
+        />
+      </head>
       <body>
         <Header locale={locale} />
         {children}
