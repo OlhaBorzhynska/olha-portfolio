@@ -126,13 +126,13 @@ export default function Header({ locale }: HeaderProps) {
             aria-label="Toggle theme"
             onClick={toggleTheme}
           >
-            <span className={css.sunIcon} aria-hidden="true">
-              ☀
-            </span>
+            <svg className={css.sunIcon} aria-hidden="true">
+              <use href="/icons.svg#icon-sun" />
+            </svg>
 
-            <span className={css.moonIcon} aria-hidden="true">
-              ☾
-            </span>
+            <svg className={css.moonIcon} aria-hidden="true">
+              <use href="/icons.svg#icon-moon" />
+            </svg>
           </button>
 
           <Link href={`/${locale}#contact`} className={css.desktopContact}>
@@ -147,9 +147,9 @@ export default function Header({ locale }: HeaderProps) {
             aria-controls="main-navigation"
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            <span />
-            <span />
-            <span />
+            <svg width="24" height="24" aria-hidden="true">
+              <use href="/icons.svg#icon-menu" />
+            </svg>
           </button>
         </div>
 
@@ -166,8 +166,9 @@ export default function Header({ locale }: HeaderProps) {
             aria-label="Close menu"
             onClick={closeMenu}
           >
-            <span />
-            <span />
+            <svg width="24" height="24" aria-hidden="true">
+              <use href="/icons.svg#icon-close" />
+            </svg>
           </button>
 
           <Link href={`/${locale}#home`} onClick={closeMenu}>

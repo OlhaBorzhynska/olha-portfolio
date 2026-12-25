@@ -63,6 +63,13 @@
 .sunIcon,
 .moonIcon {
   display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 :global(html:not([data-theme="dark"])) .moonIcon {
@@ -87,12 +94,16 @@
   background: var(--surface);
 }
 
-.menuToggle span {
+.menuToggle svg,
+.closeMenu svg {
   display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background-color: var(--text);
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .navigation {
@@ -137,22 +148,6 @@
   border: 1px solid var(--border);
   border-radius: 50%;
   background-color: transparent;
-}
-
-.closeMenu span {
-  position: absolute;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background-color: var(--text);
-}
-
-.closeMenu span:first-child {
-  transform: rotate(45deg);
-}
-
-.closeMenu span:last-child {
-  transform: rotate(-45deg);
 }
 
 .navigation a {
