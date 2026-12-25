@@ -1,4 +1,6 @@
 const en = {
+  name: "Olha Borzhynska",
+
   navigation: {
     home: "Home",
     about: "About",
